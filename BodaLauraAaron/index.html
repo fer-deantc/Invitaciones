@@ -4,17 +4,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f6f1e8">
-<title>Laura & Aarón Daniel · Boda civil</title>
-<meta name="description" content="Boda civil · Viernes 6 de diciembre de 2026, 3:00 p.m.">
-<meta property="og:title" content="Laura & Aarón Daniel · Boda civil">
-<meta property="og:description" content="Viernes 6 de diciembre de 2026, 3:00 p.m.">
+<title>Laura & Aarón · Boda civil</title>
+<meta name="description" content="Boda civil · Viernes 18 de diciembre de 2026, 3:00 p.m.">
+<meta property="og:title" content="Laura & Aarón · Boda civil">
+<meta property="og:description" content="Viernes 18 de diciembre de 2026, 3:00 p.m.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="https://fer-deantc.github.io/Invitaciones/BodaLauraAaron/">
 <meta property="og:image" content="https://fer-deantc.github.io/Invitaciones/BodaLauraAaron/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sobre color marfil con sello de lacre y el monograma L A. Boda civil de Laura y Aarón Daniel.">
+<meta property="og:image:alt" content="Sobre color marfil con sello de lacre y el monograma L A. Boda civil de Laura y Aarón.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -182,7 +182,7 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
       <span class="amp" aria-label="y">&amp;</span>
       <span class="person"><span class="first" data-f="novioNombre">Aarón Daniel</span><span class="last" data-f="novioApellidos">Cortés Manzano</span></span>
     </h1>
-    <p class="hero-date" data-f="fechaPuntos">Viernes · 06 · 12 · 2026</p>
+    <p class="hero-date" data-f="fechaPuntos">Viernes · 18 · 12 · 2026</p>
     <a class="cue" href="#invitacion">Desliza</a>
   </header>
 
@@ -193,7 +193,7 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
 
   <section class="block reveal" aria-labelledby="l-fecha">
     <p class="cap" id="l-fecha">Boda civil</p>
-    <p class="value" data-f="fechaCorta">Viernes 6 de diciembre</p>
+    <p class="value" data-f="fechaCorta">Viernes 18 de diciembre</p>
     <p class="sub" data-f="anio">de 2026</p>
     <div class="actions">
       <details class="cal">
@@ -252,8 +252,8 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
 
   <footer class="reveal">
     <svg class="mono" data-mono="small" viewBox="0 0 120 120" aria-hidden="true"></svg>
-    <p class="sign"><span data-f="noviaNombre">Laura</span> <i>&amp;</i> <span data-f="novioNombre">Aarón Daniel</span></p>
-    <p class="sign-date" data-f="fechaPuntosCorta">06 · 12 · 2026</p>
+    <p class="sign"><span data-f="noviaNombre">Laura</span> <i>&amp;</i> <span data-f="novioCorto">Aarón</span></p>
+    <p class="sign-date" data-f="fechaPuntosCorta">18 · 12 · 2026</p>
     <p class="sign-line">Los esperamos.</p>
   </footer>
 </main>
@@ -261,14 +261,14 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
   <div class="gate-top">
     <p class="kicker">Boda civil</p>
-    <p class="gate-names" id="gate-title"><span data-f="noviaNombre">Laura</span> <b>&amp;</b> <span data-f="novioNombre">Aarón Daniel</span></p>
+    <p class="gate-names" id="gate-title"><span data-f="noviaNombre">Laura</span> <b>&amp;</b> <span data-f="novioCorto">Aarón</span></p>
   </div>
 
   <div class="envelope" id="envelope" role="button" tabindex="-1" aria-hidden="true">
     <div class="env-back"></div>
     <div class="env-card">
       <svg class="mono" data-mono="card" viewBox="0 0 120 120"></svg>
-      <p data-f="fechaPuntosCorta">06 · 12 · 2026</p>
+      <p data-f="fechaPuntosCorta">18 · 12 · 2026</p>
     </div>
     <svg class="env-front" viewBox="0 0 1000 700" preserveAspectRatio="none">
       <path d="M0 0 L500 400 L0 700 Z" fill="#ede3d1"/>
@@ -325,6 +325,8 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
   /* ---------- Textos que salen de config.js ---------- */
   const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   const [Y, M, D] = B.fecha.split('-').map(Number);
+  const DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const DIA = DIAS[new Date(Y, M - 1, D).getDay()];
   const dos = n => String(n).padStart(2, '0');
   const hora12 = hhmm => {
     const [h, m] = hhmm.split(':').map(Number);
@@ -335,13 +337,13 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
 
   const txt = {
     noviaNombre: B.novia.nombre, noviaApellidos: B.novia.apellidos,
-    novioNombre: B.novio.nombre, novioApellidos: B.novio.apellidos,
-    fechaCorta: `${B.diaSemana} ${D} de ${MESES[M - 1]}`,
+    novioNombre: B.novio.nombre, novioApellidos: B.novio.apellidos, novioCorto: B.novio.corto,
+    fechaCorta: `${DIA} ${D} de ${MESES[M - 1]}`,
     anio: `de ${Y}`,
     lugar: B.lugar.nombre, calle: B.lugar.calle, colonia: B.lugar.colonia, ciudad: B.lugar.ciudad
   };
   const html = {
-    fechaPuntos: `${B.diaSemana}<span>·</span>${dos(D)}<span>·</span>${dos(M)}<span>·</span>${Y}`,
+    fechaPuntos: `${DIA}<span>·</span>${dos(D)}<span>·</span>${dos(M)}<span>·</span>${Y}`,
     fechaPuntosCorta: `${dos(D)}<span> · </span>${dos(M)}<span> · </span>${Y}`,
     llegadaH: horaHTML(B.llegada),
     ceremoniaH: horaHTML(B.ceremonia)
@@ -406,7 +408,7 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
   const start = new Date(`${B.fecha}T${B.ceremonia}:00${B.desfaseUTC}`);
   const end = new Date(start.getTime() + B.duracionHoras * 3600e3);
   const stamp = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const titulo = `Boda civil de ${B.novia.nombre} y ${B.novio.nombre}`;
+  const titulo = `Boda civil de ${B.novia.nombre} y ${B.novio.corto}`;
   const dir = `${B.lugar.nombre}, ${B.lugar.calle}, ${B.lugar.colonia}, ${B.lugar.ciudad}`;
   const detalles = `Ceremonia civil: ${horaTxt(B.ceremonia)} · Llegada recomendada: ${horaTxt(B.llegada)}\nCódigo de vestimenta: casual (evitar el color blanco).`;
   $('#calGoogle').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc(titulo)}&dates=${stamp(start)}/${stamp(end)}&ctz=${enc(B.zonaHoraria)}&location=${enc(dir)}&details=${enc(detalles)}`;

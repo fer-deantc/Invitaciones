@@ -14,16 +14,16 @@ window.BODA = {
   },
   novio: {
     nombre: 'Aarón Daniel',
-    apellidos: 'Cortés Manzano'
+    apellidos: 'Cortés Manzano',
+    // Cómo quiere que lo llamen en la apertura y la despedida.
+    corto: 'Aarón'
   },
   // Iniciales del monograma.
   iniciales: ['L', 'A'],
 
   // Fecha y hora en horario de la Ciudad de México (UTC−6 todo el año).
-  fecha: '2026-12-06',
-  // OJO: los novios escribieron "viernes", pero el 6 de diciembre
-  // de 2026 cae en domingo. Pendiente de confirmar con ellos.
-  diaSemana: 'Viernes',
+  // El día de la semana se calcula solo a partir de la fecha.
+  fecha: '2026-12-18',
   ceremonia: '15:00',
   llegada: '14:30',
   // No sabemos a qué hora termina: el calendario reserva estas horas.
