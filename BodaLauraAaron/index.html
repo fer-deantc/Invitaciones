@@ -152,6 +152,54 @@ footer .mono{width:84px;height:auto;margin-bottom:26px}
 .open:hover{background:transparent;color:var(--ink)}
 .gate-note{margin:0;font-style:italic;font-size:1.05rem;color:var(--muted)}
 
+/* ---------- Flores (las dibuja flores.js) ---------- */
+.flor{position:absolute;z-index:1;aspect-ratio:1;height:auto;pointer-events:none;overflow:visible;opacity:.85}
+.fl-tl{left:-14px;top:-14px;transform-origin:0 0}
+.fl-tr{right:-14px;top:-14px;transform-origin:100% 0}
+.fl-bl{left:-14px;bottom:-14px;transform-origin:0 100%}
+.fl-br{right:-14px;bottom:-14px;transform-origin:100% 100%}
+.fl-tallo{fill:none;stroke:#a8885a;stroke-width:.7;stroke-linecap:round;opacity:.7}
+.fl-tallo.fino{stroke-width:.5}
+.fl-hoja{fill:rgba(138,154,120,.26);stroke:#7d8a70;stroke-width:.45}
+.fl-vena{fill:none;stroke:#6f7c62;stroke-width:.4;opacity:.7}
+.fl-euca{fill:rgba(150,168,150,.22);stroke:#8a9a84;stroke-width:.4}
+.fl-rosa path,.fl-boton{stroke:#a98a66;stroke-width:.4;stroke-opacity:.7}
+.fl-rosa .fl-centro{fill:none;stroke-width:.6}
+.tono-rosa .fl-capa path,.fl-boton.tono-rosa{fill:rgba(226,188,176,.28)}
+.tono-champan .fl-capa path{fill:rgba(228,205,170,.3)}
+.tono-marfil .fl-capa path{fill:rgba(247,240,228,.88)}
+.fl-flor ellipse{fill:rgba(251,247,240,.92);stroke:#a98a66;stroke-width:.5}
+.fl-punto{fill:#b8975f}
+.fl-mini{fill:#f1e8d8;stroke:#a98a66;stroke-width:.4}
+
+#gate > .flor{z-index:0;width:min(58vw,280px)}
+#gate > .fl-tl{left:-14px;top:-14px}
+#gate > .fl-br{right:-14px;bottom:-14px}
+.gate-top,.gate-bottom,.og-copy{position:relative;z-index:1}
+.envelope{z-index:1}
+.fl-sello{left:50%;top:60%;z-index:4;width:70%;transform:translate(-50%,-50%);transition:opacity .5s ease}
+#gate.s1 .fl-sello{opacity:0}
+.hero > .flor{z-index:0;width:min(54vw,260px)}
+.hero > .fl-tl{left:-14px;top:-14px}
+.hero > .fl-br{right:-14px;bottom:-14px}
+.hero > :not(.flor){position:relative;z-index:1}
+.hero > .cue{position:absolute}
+.block > .flor{width:172px}
+.block > .fl-tl{left:-20px;top:-20px}
+.block > .fl-tr{right:-20px;top:-20px}
+.block > .fl-bl{left:-20px;bottom:-20px}
+.block > .fl-br{right:-20px;bottom:-20px}
+.block > .flor{opacity:0;transform:scale(.82);transition:opacity 1.4s .25s ease,transform 1.6s .25s cubic-bezier(.2,.7,.2,1)}
+.block.in > .flor{opacity:1;transform:none}
+.guirnalda{position:relative;display:block;width:min(260px,70vw);height:auto;margin:-34px auto 4px;overflow:visible;opacity:.85}
+@media (max-width:520px){
+  .block > .flor{width:142px}
+  .block > .fl-tl,.block > .fl-bl{left:-16px}
+  .block > .fl-tr,.block > .fl-br{right:-16px}
+  .block > .fl-tl,.block > .fl-tr{top:-16px}
+  .block > .fl-bl,.block > .fl-br{bottom:-16px}
+}
+
 /* ---------- Imagen para compartir (index.html?og) ---------- */
 .og-copy{display:none}
 html.og,html.og body{width:1200px;height:630px;overflow:hidden}
@@ -159,6 +207,7 @@ html.og #gate{flex-direction:row;justify-content:center;gap:80px;padding:0 80px}
 html.og .gate-top,html.og .gate-bottom{display:none}
 html.og .envelope{width:540px;flex:none}
 html.og .seal{width:104px}
+html.og #gate > .flor{width:240px}
 html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center}
 .og-copy .kicker{font-size:15px}
 .og-names{margin:26px 0 28px;line-height:1}
@@ -175,6 +224,8 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
 
 <main id="invite" inert>
   <header class="hero">
+    <svg class="flor fl-tl" data-flor="esquina" data-seed="7" data-ox="40" data-oy="40" data-a0="-18" data-a1="108"></svg>
+    <svg class="flor fl-br" data-flor="esquina" data-seed="11" data-ox="260" data-oy="260" data-a0="162" data-a1="288"></svg>
     <svg class="mono" data-mono="big" viewBox="0 0 120 120" role="img" aria-label="Monograma L A"></svg>
     <p class="kicker">Nos casamos</p>
     <h1 class="names">
@@ -192,6 +243,7 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
   </section>
 
   <section class="block reveal" aria-labelledby="l-fecha">
+    <svg class="flor fl-tl" data-flor="esquina" data-seed="3" data-ox="40" data-oy="40" data-a0="-18" data-a1="108" data-k=".85"></svg>
     <p class="cap" id="l-fecha">Boda civil</p>
     <p class="value" data-f="fechaCorta">Viernes 18 de diciembre</p>
     <p class="sub" data-f="anio">de 2026</p>
@@ -210,6 +262,7 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
   </section>
 
   <section class="block reveal" aria-labelledby="l-hora">
+    <svg class="flor fl-br" data-flor="esquina" data-seed="4" data-ox="260" data-oy="260" data-a0="162" data-a1="288" data-k=".85"></svg>
     <p class="cap" id="l-hora">Horario</p>
     <div class="times">
       <div class="t"><span class="h" data-f="llegadaH">2:30 <small>p.m.</small></span><span class="l">Llegada<br>recomendada</span></div>
@@ -219,6 +272,7 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
   </section>
 
   <section class="block reveal" aria-labelledby="l-lugar">
+    <svg class="flor fl-tl" data-flor="esquina" data-seed="6" data-ox="40" data-oy="40" data-a0="-18" data-a1="108" data-k=".85"></svg>
     <p class="cap" id="l-lugar">Lugar</p>
     <p class="value" data-f="lugar">Taquería La Brasílica</p>
     <p class="sub"><span data-f="calle">Avenida Oceanía 166</span><br><em><span data-f="colonia">Col. Romero Rubio</span>, <span data-f="ciudad">Venustiano Carranza, 07969 CDMX</span></em></p>
@@ -236,12 +290,14 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
   </section>
 
   <section class="block reveal" aria-labelledby="l-inv">
+    <svg class="flor fl-tr" data-flor="esquina" data-seed="8" data-ox="260" data-oy="40" data-a0="72" data-a1="198" data-k=".85"></svg>
     <p class="cap" id="l-inv">Invitación</p>
     <p class="value">Familiar</p>
     <p class="note">Esta invitación es para toda la familia.<br>Los niños son bienvenidos.</p>
   </section>
 
   <section class="block reveal" aria-labelledby="l-vest">
+    <svg class="flor fl-bl" data-flor="esquina" data-seed="12" data-ox="40" data-oy="260" data-a0="-108" data-a1="18" data-k=".85"></svg>
     <p class="cap" id="l-vest">Código de vestimenta</p>
     <p class="value">Casual</p>
     <div class="swatch">
@@ -252,6 +308,7 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
 
   <footer class="reveal">
     <svg class="mono" data-mono="small" viewBox="0 0 120 120" aria-hidden="true"></svg>
+    <svg class="guirnalda" data-flor="guirnalda" data-seed="9"></svg>
     <p class="sign"><span data-f="noviaNombre">Laura</span> <i>&amp;</i> <span data-f="novioCorto">Aarón</span></p>
     <p class="sign-date" data-f="fechaPuntosCorta">18 · 12 · 2026</p>
     <p class="sign-line">Los esperamos.</p>
@@ -259,6 +316,8 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
 </main>
 
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <svg class="flor fl-tl" data-flor="esquina" data-seed="2" data-ox="40" data-oy="40" data-a0="-18" data-a1="108"></svg>
+  <svg class="flor fl-br" data-flor="esquina" data-seed="5" data-ox="260" data-oy="260" data-a0="162" data-a1="288"></svg>
   <div class="gate-top">
     <p class="kicker">Boda civil</p>
     <p class="gate-names" id="gate-title"><span data-f="noviaNombre">Laura</span> <b>&amp;</b> <span data-f="novioCorto">Aarón</span></p>
@@ -281,6 +340,7 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
       <path d="M0 0 L1000 0 L520 410 Q500 426 480 410 Z" fill="#f3ebdc"/>
       <path d="M0 0 L480 410 Q500 426 520 410 L1000 0" fill="none" stroke="rgba(110,85,50,.25)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
     </svg>
+    <svg class="flor fl-sello" data-flor="ramillete" data-seed="5" data-ox="150" data-oy="150" data-a0="-176" data-a1="-4" data-k=".56"></svg>
     <svg class="seal" id="seal" viewBox="0 0 100 100"></svg>
   </div>
 
@@ -303,6 +363,10 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="sprig" viewBox="0 0 240 40"></symbol>
+    <filter id="fl-acuarela" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
     <radialGradient id="wax" cx="38%" cy="32%" r="75%">
       <stop offset="0" stop-color="#7b8a6a"/>
       <stop offset=".55" stop-color="#5d6a4f"/>
@@ -312,6 +376,7 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
 </svg>
 
 <script src="config.js"></script>
+<script src="flores.js"></script>
 <script>
 (() => {
   const B = window.BODA;
