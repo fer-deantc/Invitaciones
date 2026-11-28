@@ -172,32 +172,33 @@ footer .mono{width:84px;height:auto;margin-bottom:26px}
 .fl-punto{fill:#b8975f}
 .fl-mini{fill:#f1e8d8;stroke:#a98a66;stroke-width:.4}
 
-#gate > .flor{z-index:0;width:min(58vw,280px)}
-#gate > .fl-tl{left:-14px;top:-14px}
-#gate > .fl-br{right:-14px;bottom:-14px}
+#gate > .flor{z-index:0;width:min(62vw,300px)}
+#gate > .fl-tl{left:-12px;top:-12px}
+#gate > .fl-br{right:-12px;bottom:-12px}
 .gate-top,.gate-bottom,.og-copy{position:relative;z-index:1}
 .envelope{z-index:1}
 .fl-sello{left:50%;top:60%;z-index:4;width:70%;transform:translate(-50%,-50%);transition:opacity .5s ease}
 #gate.s1 .fl-sello{opacity:0}
-.hero > .flor{z-index:0;width:min(54vw,260px)}
-.hero > .fl-tl{left:-14px;top:-14px}
-.hero > .fl-br{right:-14px;bottom:-14px}
+.hero > .flor{z-index:0;width:min(60vw,290px)}
+.hero > .fl-tl{left:-12px;top:-12px}
+.hero > .fl-br{right:-12px;bottom:-12px}
 .hero > :not(.flor){position:relative;z-index:1}
 .hero > .cue{position:absolute}
-.block > .flor{width:172px}
-.block > .fl-tl{left:-20px;top:-20px}
-.block > .fl-tr{right:-20px;top:-20px}
-.block > .fl-bl{left:-20px;bottom:-20px}
-.block > .fl-br{right:-20px;bottom:-20px}
+/* El vértice del arreglo cae justo en la esquina del marco interior. */
+.block > .flor{width:210px}
+.block > .fl-tl{left:-9px;top:-9px}
+.block > .fl-tr{right:-9px;top:-9px}
+.block > .fl-bl{left:-9px;bottom:-9px}
+.block > .fl-br{right:-9px;bottom:-9px}
 .block > .flor{opacity:0;transform:scale(.82);transition:opacity 1.4s .25s ease,transform 1.6s .25s cubic-bezier(.2,.7,.2,1)}
 .block.in > .flor{opacity:1;transform:none}
 .guirnalda{position:relative;display:block;width:min(260px,70vw);height:auto;margin:-34px auto 4px;overflow:visible;opacity:.85}
 @media (max-width:520px){
-  .block > .flor{width:142px}
-  .block > .fl-tl,.block > .fl-bl{left:-16px}
-  .block > .fl-tr,.block > .fl-br{right:-16px}
-  .block > .fl-tl,.block > .fl-tr{top:-16px}
-  .block > .fl-bl,.block > .fl-br{bottom:-16px}
+  .block > .flor{width:170px}
+  .block > .fl-tl,.block > .fl-bl{left:-5px}
+  .block > .fl-tr,.block > .fl-br{right:-5px}
+  .block > .fl-tl,.block > .fl-tr{top:-5px}
+  .block > .fl-bl,.block > .fl-br{bottom:-5px}
 }
 
 /* ---------- Imagen para compartir (index.html?og) ---------- */
@@ -207,7 +208,7 @@ html.og #gate{flex-direction:row;justify-content:center;gap:80px;padding:0 80px}
 html.og .gate-top,html.og .gate-bottom{display:none}
 html.og .envelope{width:540px;flex:none}
 html.og .seal{width:104px}
-html.og #gate > .flor{width:240px}
+html.og #gate > .flor{width:260px}
 html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center}
 .og-copy .kicker{font-size:15px}
 .og-names{margin:26px 0 28px;line-height:1}
@@ -224,8 +225,8 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
 
 <main id="invite" inert>
   <header class="hero">
-    <svg class="flor fl-tl" data-flor="esquina" data-seed="7" data-ox="40" data-oy="40" data-a0="-18" data-a1="108"></svg>
-    <svg class="flor fl-br" data-flor="esquina" data-seed="11" data-ox="260" data-oy="260" data-a0="162" data-a1="288"></svg>
+    <svg class="flor fl-tl" data-flor="esquina" data-seed="7"></svg>
+    <svg class="flor fl-br" data-flor="esquina" data-seed="11"></svg>
     <svg class="mono" data-mono="big" viewBox="0 0 120 120" role="img" aria-label="Monograma L A"></svg>
     <p class="kicker">Nos casamos</p>
     <h1 class="names">
@@ -243,7 +244,7 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
   </section>
 
   <section class="block reveal" aria-labelledby="l-fecha">
-    <svg class="flor fl-tl" data-flor="esquina" data-seed="3" data-ox="40" data-oy="40" data-a0="-18" data-a1="108" data-k=".85"></svg>
+    <svg class="flor fl-tl" data-flor="esquina" data-seed="3"></svg>
     <p class="cap" id="l-fecha">Boda civil</p>
     <p class="value" data-f="fechaCorta">Viernes 18 de diciembre</p>
     <p class="sub" data-f="anio">de 2026</p>
@@ -262,7 +263,7 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
   </section>
 
   <section class="block reveal" aria-labelledby="l-hora">
-    <svg class="flor fl-br" data-flor="esquina" data-seed="4" data-ox="260" data-oy="260" data-a0="162" data-a1="288" data-k=".85"></svg>
+    <svg class="flor fl-br" data-flor="esquina" data-seed="4"></svg>
     <p class="cap" id="l-hora">Horario</p>
     <div class="times">
       <div class="t"><span class="h" data-f="llegadaH">2:30 <small>p.m.</small></span><span class="l">Llegada<br>recomendada</span></div>
@@ -272,7 +273,7 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
   </section>
 
   <section class="block reveal" aria-labelledby="l-lugar">
-    <svg class="flor fl-tl" data-flor="esquina" data-seed="6" data-ox="40" data-oy="40" data-a0="-18" data-a1="108" data-k=".85"></svg>
+    <svg class="flor fl-tl" data-flor="esquina" data-seed="6"></svg>
     <p class="cap" id="l-lugar">Lugar</p>
     <p class="value" data-f="lugar">Taquería La Brasílica</p>
     <p class="sub"><span data-f="calle">Avenida Oceanía 166</span><br><em><span data-f="colonia">Col. Romero Rubio</span>, <span data-f="ciudad">Venustiano Carranza, 07969 CDMX</span></em></p>
@@ -290,14 +291,14 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
   </section>
 
   <section class="block reveal" aria-labelledby="l-inv">
-    <svg class="flor fl-tr" data-flor="esquina" data-seed="8" data-ox="260" data-oy="40" data-a0="72" data-a1="198" data-k=".85"></svg>
+    <svg class="flor fl-tr" data-flor="esquina" data-seed="8"></svg>
     <p class="cap" id="l-inv">Invitación</p>
     <p class="value">Familiar</p>
     <p class="note">Esta invitación es para toda la familia.<br>Los niños son bienvenidos.</p>
   </section>
 
   <section class="block reveal" aria-labelledby="l-vest">
-    <svg class="flor fl-bl" data-flor="esquina" data-seed="12" data-ox="40" data-oy="260" data-a0="-108" data-a1="18" data-k=".85"></svg>
+    <svg class="flor fl-bl" data-flor="esquina" data-seed="12"></svg>
     <p class="cap" id="l-vest">Código de vestimenta</p>
     <p class="value">Casual</p>
     <div class="swatch">
@@ -316,8 +317,8 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
 </main>
 
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-  <svg class="flor fl-tl" data-flor="esquina" data-seed="2" data-ox="40" data-oy="40" data-a0="-18" data-a1="108"></svg>
-  <svg class="flor fl-br" data-flor="esquina" data-seed="5" data-ox="260" data-oy="260" data-a0="162" data-a1="288"></svg>
+  <svg class="flor fl-tl" data-flor="esquina" data-seed="2"></svg>
+  <svg class="flor fl-br" data-flor="esquina" data-seed="5"></svg>
   <div class="gate-top">
     <p class="kicker">Boda civil</p>
     <p class="gate-names" id="gate-title"><span data-f="noviaNombre">Laura</span> <b>&amp;</b> <span data-f="novioCorto">Aarón</span></p>
@@ -340,7 +341,7 @@ html.og .og-copy{display:grid;justify-items:center;width:440px;text-align:center
       <path d="M0 0 L1000 0 L520 410 Q500 426 480 410 Z" fill="#f3ebdc"/>
       <path d="M0 0 L480 410 Q500 426 520 410 L1000 0" fill="none" stroke="rgba(110,85,50,.25)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
     </svg>
-    <svg class="flor fl-sello" data-flor="ramillete" data-seed="5" data-ox="150" data-oy="150" data-a0="-176" data-a1="-4" data-k=".56"></svg>
+    <svg class="flor fl-sello" data-flor="ramillete" data-seed="5" data-k=".56"></svg>
     <svg class="seal" id="seal" viewBox="0 0 100 100"></svg>
   </div>
 

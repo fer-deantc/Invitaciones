@@ -8,8 +8,9 @@
    Cada <svg data-flor="…"> de index.html se llena aquí:
      data-flor   esquina | ramillete | guirnalda
      data-seed   número: cambia la composición
-     data-a0/a1  ángulos (grados) entre los que se abre el ramo
-     data-ox/oy  origen del ramo dentro de un lienzo de 300×300
+     data-k      tamaño relativo (1 = normal)
+   En las esquinas, la clase fl-tl / fl-tr / fl-bl / fl-br dice
+   en qué esquina va.
    ========================================================= */
 (() => {
   const rad = d => d * Math.PI / 180;
@@ -121,6 +122,50 @@
     return `<g filter="url(#fl-acuarela)">${atras.join('')}${frente.join('')}</g>`;
   };
 
+  /* Esquina: el arreglo abraza el marco. Dos ramas largas corren pegadas
+     a los dos bordes, dos cortas se abren hacia dentro, y en el vértice
+     hay una rosa con hojas debajo. Se dibuja para la esquina superior
+     izquierda y se refleja para las otras tres. */
+  const esquina = (seed, k) => {
+    const R = rng(seed);
+    const atras = [], frente = [];
+    const O = 30;
+    const ramas = [
+      { a: 1 + R() * 2, L: 215, bend: 7, larga: true },
+      { a: 89 - R() * 2, L: 215, bend: -7, larga: true },
+      { a: 20 + R() * 6, L: 92, bend: 9 },
+      { a: 64 + R() * 6, L: 92, bend: -9 }
+    ];
+    ramas.forEach((r, i) => {
+      const c = curva(O, O, r.a, r.L * k, r.bend * k);
+      atras.push(`<path class="fl-tallo" d="${c.d}"/>`);
+      const paso = r.larga ? .1 : .2;
+      for (let t = r.larga ? .3 : .35, j = 0; t < .96; t += paso, j++) {
+        const p = c.at(t), s = j % 2 ? 1 : -1;
+        atras.push(hoja(p.x, p.y, p.a + 36 * s, (r.larga ? 17 - t * 8 : 13) * k, (r.larga ? 5 - t * 2 : 4) * k));
+      }
+      const e = c.at(1);
+      if (r.larga) {
+        frente.push(boton(e.x, e.y, e.a, 4.5 * k, 'rosa'));
+        const m = c.at(.62);
+        frente.push(florecita(m.x, m.y, 5.5 * k, R() * 72));
+      } else if (i === 2) {
+        frente.push(florecita(e.x, e.y, 6 * k, R() * 72));
+      } else {
+        frente.push(nube(e.x, e.y, e.a, 20 * k));
+      }
+    });
+    [18, 45, 72].forEach(a => atras.push(hoja(O + 6 * k, O + 6 * k, a + (R() - .5) * 10, 30 * k, 8.5 * k)));
+    frente.push(rosa(O + 44 * k, O + 5 * k, 12 * k, R() * 360, 'champan'));
+    frente.push(rosa(O + 7 * k, O + 7 * k, 20 * k, R() * 360, 'rosa'));
+    frente.push(florecita(O + 6 * k, O + 40 * k, 6 * k, R() * 72));
+    return `<g filter="url(#fl-acuarela)">${atras.join('')}${frente.join('')}</g>`;
+  };
+  const REFLEJO = {
+    'fl-tl': '', 'fl-tr': 'translate(300 0) scale(-1 1)',
+    'fl-bl': 'translate(0 300) scale(1 -1)', 'fl-br': 'translate(300 300) scale(-1 -1)'
+  };
+
   const num = (el, k, d) => (el.dataset[k] !== undefined ? +el.dataset[k] : d);
 
   document.querySelectorAll('svg[data-flor]').forEach(svg => {
@@ -145,11 +190,7 @@
         `<g filter="url(#fl-acuarela)">${rosa(90, 146, 11, R() * 360, 'rosa')}${florecita(212, 142, 6, 30)}</g>`;
       return;
     }
-    svg.innerHTML = ramo({
-      seed,
-      ox: num(svg, 'ox', 40), oy: num(svg, 'oy', 40),
-      a0: num(svg, 'a0', 0), a1: num(svg, 'a1', 90),
-      k: num(svg, 'k', 1)
-    });
+    const lado = Object.keys(REFLEJO).find(c => svg.classList.contains(c)) || 'fl-tl';
+    svg.innerHTML = `<g transform="${REFLEJO[lado]}">${esquina(seed, num(svg, 'k', 1))}</g>`;
   });
 })();
