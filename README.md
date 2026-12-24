@@ -7,3 +7,4 @@ Invitaciones web de eventos personales, publicadas con GitHub Pages. Cada evento
 - HalloweenNaoSu
 - PosadaSu
 - BodaLauraAaron
+- TarjetaNavidena2026Fer
